@@ -390,3 +390,20 @@ func TestNextStagePromptKeepsPowerOffUntilEnter(t *testing.T) {
 		t.Fatalf("stage 2 recovery instructions missing after Enter:\n%s", final)
 	}
 }
+
+func TestBannerUsesConfiguredCutDurations(t *testing.T) {
+	events := make(chan tftp.Event, 4)
+	events <- tftp.Event{Kind: tftp.EventDone, Stage: 1}
+	events <- tftp.Event{Kind: tftp.EventDone, Stage: 2}
+	var out bytes.Buffer
+	deps := baseDeps(events, &out)
+	deps.Cut1 = 3 * time.Second
+	deps.Cut2 = 1500 * time.Millisecond
+	if err := Run(context.Background(), []Stage{Stage1, Stage2}, false, deps); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if !strings.Contains(got, "cut power at 3s") || !strings.Contains(got, "cut power at 1.5s") {
+		t.Fatalf("banners do not use configured durations:\n%s", got)
+	}
+}

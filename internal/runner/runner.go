@@ -161,7 +161,7 @@ func Run(ctx context.Context, stages []Stage, single bool, deps Deps) error {
 			if deps.SetTarget != nil {
 				deps.SetTarget(int(stage), deps.BreakFW)
 			}
-			ui.Fprintln(deps.Out, ui.StyleCyan, deps.Lang.T(banner))
+			ui.Fprintln(deps.Out, ui.StyleCyan, deps.Lang.T(banner, cut.String()))
 			ui.Fprintln(deps.Out, ui.StylePlain, deps.Lang.T("stage.recoverEntry"))
 			ui.Fprintln(deps.Out, ui.StylePlain, deps.Lang.T("stage.waitingRRQ", int(stage)))
 			if err := waitDone(ctx, stage); err != nil {
