@@ -234,3 +234,12 @@ en5: flags=8863
 		t.Fatalf("conflicts = %v", got)
 	}
 }
+
+func TestSnapshotRejectsUnknownMode(t *testing.T) {
+	d, _ := newDarwin(map[string]string{
+		key("networksetup", "-getinfo", "USB LAN"): "IP address: 10.0.0.2\nSubnet mask: 255.255.255.0\n",
+	}, nil)
+	if _, err := d.Snapshot(context.Background(), "USB LAN"); err == nil {
+		t.Fatal("snapshot without a DHCP/Manual header was accepted")
+	}
+}

@@ -146,7 +146,7 @@ func (d *Darwin) Snapshot(ctx context.Context, service string) (Snapshot, error)
 	if err != nil {
 		return Snapshot{}, err
 	}
-	snap := Snapshot{Service: service, Mode: "dhcp"}
+	snap := Snapshot{Service: service}
 	sc := bufio.NewScanner(strings.NewReader(out))
 	for sc.Scan() {
 		line := strings.TrimSpace(sc.Text())
@@ -171,6 +171,9 @@ func (d *Darwin) Snapshot(ctx context.Context, service string) (Snapshot, error)
 		} else if v, ok := parseField("Router:"); ok {
 			snap.Router = v
 		}
+	}
+	if snap.Mode == "" {
+		return Snapshot{}, errors.New(d.t("net.unknownSnapshotMode"))
 	}
 	return snap, nil
 }
