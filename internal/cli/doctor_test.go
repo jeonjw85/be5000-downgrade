@@ -145,8 +145,13 @@ func TestDoctorXmirOnlyChecksXmir(t *testing.T) {
 	deps, _, roles := doctorDeps(&out)
 	xmirChecked := 0
 	deps.CheckXmir = func(ctx context.Context, dir string) error { xmirChecked++; return nil }
+	portsChecked := 0
+	deps.CheckPorts = func() []string { portsChecked++; return []string{"69"} }
 	if !Doctor(context.Background(), Config{Stage: "xmir"}, deps) {
 		t.Fatalf("Doctor = false:\n%s", out.String())
+	}
+	if portsChecked != 0 {
+		t.Fatalf("ports checked for xmir-only mode")
 	}
 	if len(*roles) != 0 {
 		t.Fatalf("firmware checked for xmir stage: %v", *roles)

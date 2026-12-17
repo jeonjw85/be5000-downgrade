@@ -121,12 +121,14 @@ func Doctor(ctx context.Context, cfg Config, deps DoctorDeps) bool {
 		}
 	}
 
-	if deps.CheckPorts == nil {
-		okLine(deps.Lang.T("doctor.ports"), "")
-	} else if busy := deps.CheckPorts(); len(busy) > 0 {
-		failLine(deps.Lang.T("doctor.ports"), deps.Lang.T("doctor.portsBusy", strings.Join(busy, ", ")))
-	} else {
-		okLine(deps.Lang.T("doctor.ports"), "")
+	if cfg.Stage != "xmir" {
+		if deps.CheckPorts == nil {
+			okLine(deps.Lang.T("doctor.ports"), "")
+		} else if busy := deps.CheckPorts(); len(busy) > 0 {
+			failLine(deps.Lang.T("doctor.ports"), deps.Lang.T("doctor.portsBusy", strings.Join(busy, ", ")))
+		} else {
+			okLine(deps.Lang.T("doctor.ports"), "")
+		}
 	}
 
 	_ = iface
