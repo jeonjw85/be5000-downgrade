@@ -1,0 +1,10 @@
+bin/
+dist/
+*.bin
+*.part
+*.log
+.DS_Store
+be5000-backup-*/
+xmir-patcher/
+vendor/
+.superpowers/
