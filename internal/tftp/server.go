@@ -220,46 +220,29 @@ func (s *Server) handleRRQ(ctx context.Context, listener *net.UDPConn, addr *net
 	var accepted []optPair
 	seen := map[string]bool{}
 	for _, o := range opts {
+		if seen[o.name] {
+			continue
+		}
 		switch o.name {
 		case "blksize":
 			v, err := strconv.Atoi(o.value)
-			if err == nil && v >= 8 && v <= 65464 {
-				blksize = v
-			} else if len(accepted) > 0 || seen["blksize"] {
-				continue
-			} else {
+			if err != nil || v < 8 || v > 65464 {
 				continue
 			}
-			if !seen[o.name] {
-				accepted = append(accepted, optPair{"blksize", strconv.Itoa(blksize)})
-				seen[o.name] = true
-			} else {
-				for i := range accepted {
-					if accepted[i].name == "blksize" {
-						accepted[i].value = strconv.Itoa(blksize)
-					}
-				}
-			}
+			blksize = v
+			accepted = append(accepted, optPair{"blksize", strconv.Itoa(v)})
+			seen[o.name] = true
 		case "timeout":
 			v, err := strconv.Atoi(o.value)
-			if err == nil && v >= 1 && v <= 255 {
-				timeout = time.Duration(v) * time.Second
-				if !seen[o.name] {
-					accepted = append(accepted, optPair{"timeout", strconv.Itoa(v)})
-					seen[o.name] = true
-				} else {
-					for i := range accepted {
-						if accepted[i].name == "timeout" {
-							accepted[i].value = strconv.Itoa(v)
-						}
-					}
-				}
+			if err != nil || v < 1 || v > 255 {
+				continue
 			}
+			timeout = time.Duration(v) * time.Second
+			accepted = append(accepted, optPair{"timeout", strconv.Itoa(v)})
+			seen[o.name] = true
 		case "tsize":
-			if !seen[o.name] {
-				accepted = append(accepted, optPair{"tsize", strconv.FormatInt(total, 10)})
-				seen[o.name] = true
-			}
+			accepted = append(accepted, optPair{"tsize", strconv.FormatInt(total, 10)})
+			seen[o.name] = true
 		}
 	}
 

@@ -346,3 +346,16 @@ func TestProgressDroppedWhenChannelFull(t *testing.T) {
 		t.Fatal("emit(EventProgress) blocked on full channel")
 	}
 }
+
+func TestDuplicateOptionFirstValidWins(t *testing.T) {
+	data := bytes.Repeat([]byte("F"), 2000)
+	file := writeTemp(t, data)
+	srv, _ := startTestServer(t, file, 1, nil, 3, 100*time.Millisecond)
+	res := runClient(t, srv, "fw.bin", []string{"blksize", "1468", "blksize", "512"}, false)
+	if res.firstErr != nil {
+		t.Fatalf("server error: %v", res.firstErr)
+	}
+	if res.oack["blksize"] != "1468" {
+		t.Fatalf("duplicate blksize = %q, want first valid value 1468", res.oack["blksize"])
+	}
+}
