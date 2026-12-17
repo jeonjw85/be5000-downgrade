@@ -57,7 +57,7 @@ make test             # unit tests
 make vet              # go vet
 ```
 
-Alternatively use `go install github.com/jeonjw85/be5000-downgrade/cmd/be5000-downgrade@latest`, or the `be5000-downgrade-darwin-arm64` / `be5000-downgrade-darwin-amd64` release binaries.
+Alternatively use `go install github.com/jeonjw85/be5000-downgrade/cmd/be5000-downgrade@latest`, or download `be5000-downgrade_<version>_darwin_arm64.tar.gz` / `be5000-downgrade_<version>_darwin_amd64.tar.gz` from GitHub Releases, extract it, and run the `be5000-downgrade` inside.
 
 ## Usage
 

@@ -60,7 +60,7 @@ make test             # 단위 테스트
 make vet              # go vet
 ```
 
-`go install github.com/jeonjw85/be5000-downgrade/cmd/be5000-downgrade@latest` 또는 GitHub Releases의 `be5000-downgrade-darwin-arm64`, `be5000-downgrade-darwin-amd64` 바이너리 사용
+`go install github.com/jeonjw85/be5000-downgrade/cmd/be5000-downgrade@latest` 또는 GitHub Releases의 `be5000-downgrade_<버전>_darwin_arm64.tar.gz`, `be5000-downgrade_<버전>_darwin_amd64.tar.gz`를 받아 풀고 안의 `be5000-downgrade` 실행
 
 ## 사용법
 
