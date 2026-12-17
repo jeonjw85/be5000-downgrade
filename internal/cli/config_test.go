@@ -106,3 +106,14 @@ func TestUsageBothLanguages(t *testing.T) {
 		}
 	}
 }
+
+func TestParseHelpHonorsLang(t *testing.T) {
+	cfg, err := Parse([]string{"--lang", "ko", "--help"})
+	if err != nil || !cfg.Help || cfg.Lang != "ko" {
+		t.Fatalf("--lang ko --help = %+v, %v", cfg, err)
+	}
+	cfg, err = Parse([]string{"--lang=en", "-h"})
+	if err != nil || !cfg.Help || cfg.Lang != "en" {
+		t.Fatalf("--lang=en -h = %+v, %v", cfg, err)
+	}
+}

@@ -41,12 +41,6 @@ func Parse(args []string) (Config, error) {
 		Cut2:         5 * time.Second,
 		ReadyTimeout: 8 * time.Minute,
 	}
-	for _, a := range args {
-		if a == "--help" || a == "-h" {
-			cfg.Help = true
-			return cfg, nil
-		}
-	}
 	if len(args) > 0 && args[0] == "doctor" {
 		cfg.Doctor = true
 		args = args[1:]
@@ -66,13 +60,15 @@ func Parse(args []string) (Config, error) {
 	fs.DurationVar(&cfg.Cut2, "cut2", cfg.Cut2, "stage 2 cut time")
 	fs.DurationVar(&cfg.ReadyTimeout, "ready-timeout", cfg.ReadyTimeout, "stage 3 ready timeout")
 	fs.BoolVar(&cfg.Version, "version", false, "version")
+	fs.BoolVar(&cfg.Help, "help", false, "help")
+	fs.BoolVar(&cfg.Help, "h", false, "help")
 	if err := fs.Parse(args); err != nil {
 		return cfg, err
 	}
 	if fs.NArg() > 0 {
 		return cfg, fmt.Errorf("unexpected argument: %s", fs.Arg(0))
 	}
-	if cfg.Version {
+	if cfg.Help || cfg.Version {
 		return cfg, nil
 	}
 	switch cfg.Stage {
