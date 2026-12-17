@@ -148,18 +148,6 @@ If downloads are blocked, download manually from the links above and pass them w
 - xmir failure: the downgrade already succeeded. Check `python3 --version`, the xmir-patcher directory, and web setup/password, then rerun with `--stage xmir`.
 - Looks bricked: the power-cut timing may have been off. Follow the UART recovery guide ([pabragin/xiaomi-be5000-openwrt](https://github.com/pabragin/xiaomi-be5000-openwrt)).
 
-## Hardware verification status
-
-This Go implementation has not yet been verified end-to-end on real hardware. Only unit tests (`go test ./...`) pass so far.
-
-- [ ] Full stages 1–3 on a stock 1.0.91 BE5000 with `--dhcp dnsmasq`, confirming 1.0.53 after reboot (equivalent to the flow verified with the original scripts)
-- [ ] Full stages 1–3 with `--dhcp builtin` (needs hardware verification)
-- [ ] `--with-xmir`: `connect.py` → `install_ssh.py` complete and SSH reachable
-- [ ] Single `--stage` runs and `doctor`
-- [ ] Network restore after Ctrl+C
-
-Until verified, prefer `--dhcp dnsmasq`, which mirrors the original `run-tftp.sh` + `dnsmasq` combination.
-
 ## Credits and license
 
 - [pabragin/xiaomi-be5000-openwrt](https://github.com/pabragin/xiaomi-be5000-openwrt): BE5000 OpenWrt install/recovery docs and background on returning to stock

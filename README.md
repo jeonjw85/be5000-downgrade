@@ -155,18 +155,6 @@ xmir 단계 실패해도 다운그레이드(1~3차)는 이미 끝난 상태, 도
 - xmir 오류: 다운그레이드는 이미 끝남, `python3 --version`, xmir-patcher 디렉터리, 웹 초기 설정과 비밀번호 확인한 뒤 `--stage xmir`로 다시 실행
 - 벽돌로 보임: 전원 차단 타이밍이 어긋났을 수 있음, UART 복구 안내([pabragin/xiaomi-be5000-openwrt](https://github.com/pabragin/xiaomi-be5000-openwrt)) 참고
 
-## 실기기 검증 상태
-
-이 Go 구현은 아직 실기기에서 전체 흐름을 확인하지 않음, 단위 테스트(`go test ./...`)만 통과한 상태
-
-- [ ] 1.0.91 재고 BE5000에서 `--dhcp dnsmasq`로 1~3차 전체 성공, 재부팅 후 1.0.53 확인 (기존 스크립트로 확인한 흐름과 같은 구성)
-- [ ] `--dhcp builtin`으로 1~3차 성공 (실기기 검증 필요)
-- [ ] `--with-xmir`로 `connect.py`, `install_ssh.py` 완료 및 SSH 접속 확인
-- [ ] `--stage` 단독 실행과 `doctor` 동작 확인
-- [ ] Ctrl+C 시 네트워크 원복 확인
-
-확인 전에는 기존 `run-tftp.sh`와 `dnsmasq` 조합으로 검증한 `--dhcp dnsmasq` 경로를 먼저 쓰는 게 좋음
-
 ## 크레딧
 
 - [pabragin/xiaomi-be5000-openwrt](https://github.com/pabragin/xiaomi-be5000-openwrt): BE5000 OpenWrt 설치와 복구 문서, 재고 복귀 배경
