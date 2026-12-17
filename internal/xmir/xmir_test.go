@@ -263,3 +263,19 @@ func TestRunMessagesLocalized(t *testing.T) {
 		t.Fatalf("notTTY error = %v", err)
 	}
 }
+
+func TestVerifySSHRespectsContextDeadline(t *testing.T) {
+	client, server := net.Pipe()
+	t.Cleanup(func() { server.Close() })
+	r := &Runner{Dial: func(network, address string, timeout time.Duration) (net.Conn, error) { return client, nil }}
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	start := time.Now()
+	err := r.VerifySSH(ctx, DefaultSSHAddr)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+	if time.Since(start) > 500*time.Millisecond {
+		t.Fatalf("VerifySSH ignored context deadline: took %v", time.Since(start))
+	}
+}

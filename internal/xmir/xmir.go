@@ -221,15 +221,43 @@ func (r *Runner) VerifySSH(ctx context.Context, addr string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	conn, err := r.Dial("tcp", addr, 2*time.Second)
+	timeout := 2 * time.Second
+	if dl, ok := ctx.Deadline(); ok {
+		if rem := time.Until(dl); rem < timeout {
+			timeout = rem
+		}
+	}
+	if timeout <= 0 {
+		return context.DeadlineExceeded
+	}
+	conn, err := r.Dial("tcp", addr, timeout)
 	if err != nil {
 		return err
 	}
 	defer conn.Close()
-	_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
+	deadline := time.Now().Add(2 * time.Second)
+	if dl, ok := ctx.Deadline(); ok && dl.Before(deadline) {
+		deadline = dl
+	}
+	_ = conn.SetReadDeadline(deadline)
+	stop := make(chan struct{})
+	defer close(stop)
+	go func() {
+		select {
+		case <-ctx.Done():
+			_ = conn.Close()
+		case <-stop:
+		}
+	}()
 	line, err := bufio.NewReader(conn).ReadString('\n')
 	if err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
 		return errors.New(lang.T("xmir.readBannerFailed", err))
+	}
+	if err := ctx.Err(); err != nil {
+		return err
 	}
 	if !strings.HasPrefix(line, "SSH-") {
 		return errors.New(lang.T("xmir.unexpectedBanner", strings.TrimSpace(line)))
